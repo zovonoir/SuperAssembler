@@ -13,6 +13,8 @@ ROCm Super Assembler is a AMDGPU ISA Macro Assembly Language for Python targetin
 CDNA5 is coming soon, RDNA support is on the roadmap.
 ROCm Super Assembler is currently tested against ROCm 10.3 and this is the recommended minimum version supported currently.
 
+**中文资料：** [CDNA3 / CDNA4 阅读导引与完整中文文档](doc/README.zh-CN.md)。
+
 ![ROCm Super Assembler KernelTracker Demo](/doc/demo_short.gif)
 
 ## Features

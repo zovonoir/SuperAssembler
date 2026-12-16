@@ -23,6 +23,13 @@ Template for future releases. Copy it above the latest release and remove the em
 ### Upcoming changes
 -->
 
+## [Unreleased]
+
+### Added
+
+- Complete Simplified Chinese editions of the CDNA3 and CDNA4 architecture whitepapers and ISA reference guides under `doc/machine_readable_spec/`, preserving instruction names, code, numeric data, figures, and reference anchors.
+- A Chinese architecture reading guide in `doc/README.zh-CN.md` and bilingual navigation between the original documents and their translations.
+
 ## [0.0.5]
 
 Initial public release of ROCm Super Assembler.
