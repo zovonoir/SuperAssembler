@@ -69,9 +69,13 @@ WRITTEN: tuple[str, ...] = ("ptr_o", "ptr_lse")
 
 
 def add_mha_args(func: Function) -> None:
+    add_args(func, MHA_ARGS)
+
+
+def add_args(func: Function, args: list[tuple[str, bool]]) -> None:
     """Adds the argument metadata in the layout of the shipped code objects: an 8 byte pointer + 8 bytes 'pad',
     or a 4 byte value + three 4 byte 'pad'"""
-    for name, is_ptr in MHA_ARGS:
+    for name, is_ptr in args:
         if is_ptr:
             func.add_arg(name=name, kind=ValueKindV3.GlobalBuffer, size=8, address_space=AddressSpaceV3.Global, is_const=name not in WRITTEN)
             func.add_arg(name="pad", kind=ValueKindV3.ByValue, size=8)
