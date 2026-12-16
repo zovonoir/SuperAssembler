@@ -282,14 +282,11 @@ root/
 │   │   └── rdna3_5/
 │   ├── cdna3/
 │   │   ├── buffer_load_addressing.py
-│   │   ├── fmoe_block_scale.py
-│   │   ├── fmoe_block_scale_func.py
 │   │   ├── gemm_fp8_8w.py
 │   │   ├── gemm_tile.py
 │   │   ├── hwreg.py
-│   │   ├── launch_fmoe.py
-│   │   ├── launch_fmoe_torch.py
 │   │   ├── memrealtime.py
+│   │   ├── mha/
 │   │   ├── naive_fp32_gemm.py
 │   │   ├── read_lds.py
 │   │   ├── write_lds.py
@@ -298,6 +295,13 @@ root/
 │   ├── cdna4/
 │   │   ├── cdna4_jupyter.ipynb
 │   │   ├── f8f6f4_format.py
+│   │   ├── fmha_hd256/
+│   │   ├── fmoe/
+│   │   │   ├── fmoe_block_scale.py
+│   │   │   ├── fmoe_block_scale_func.py
+│   │   │   ├── launch_fmoe.py
+│   │   │   ├── launch_fmoe_torch.py
+│   │   │   └── fmoe_fp8_4wv.py ...
 │   │   ├── gemm_tile.py
 │   │   ├── hazard.py
 │   │   └── resource_tracking.py
@@ -788,7 +792,7 @@ Useful end-to-end examples include:
 - `samples/cdna3/vector_add_global_load.py`
 - `samples/cdna3/vector_add_mubuf_4k.py`
 - `samples/cdna3/hwreg.py`
-- `samples/cdna3/fmoe_block_scale_func.py`
+- `samples/cdna4/fmoe/fmoe_block_scale_func.py`
 - `samples/cdna4/resource_tracking.py`
 - `samples/cdna4/hazard.py`
 

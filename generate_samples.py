@@ -7,7 +7,7 @@ from samples.cdna3.vector_add_cpp_mubuf import vector_add_cpp_mubuf
 from samples.cdna3.vector_add_global_load import vector_add_global_load
 from samples.cdna3.vector_add_mubuf_4k import vector_add_mubuf_4k
 from samples.cdna3.hwreg import hwreg_test
-from samples.cdna3.fmoe_block_scale_func import fmoe_variant, fmoe_entrypoint, aiter_cxx_abi_func_name
+from samples.cdna4.fmoe.fmoe_block_scale_func import fmoe_variant, fmoe_entrypoint, aiter_cxx_abi_func_name
 from samples.cdna3.gemm_fp8_8w import gemm_fp8_8w
 from samples.cdna3.write_lds import write_b32_lds, write_dword_index_xor_valu_lds
 from samples.cdna3.read_lds import read_lds
@@ -61,15 +61,15 @@ namespace generated {{
         f8f6f4_format_test().serialize(output=asmfile)
         print(f"Generated {os.path.abspath(asmfile.name)}")
 
-    with open(file=os.path.join(cdna3, f"{fmoe_entrypoint(sub_gu=256)}.s"), mode="w+", encoding="utf-8") as asmfile:
+    with open(file=os.path.join(cdna4, f"{fmoe_entrypoint(sub_gu=256)}.s"), mode="w+", encoding="utf-8") as asmfile:
         add_license(asmfile)
-        from samples.cdna3.fmoe_block_scale import serialize_fmoe # this will call generation code
+        from samples.cdna4.fmoe.fmoe_block_scale import serialize_fmoe # this will call generation code
         asmfile.write(serialize_fmoe())
         print(f"Generated {os.path.abspath(asmfile.name)}")
 
     for sub_gu in [128, 192, 320]: # skip 256 generated above
         kernel_variant: str = fmoe_entrypoint(sub_gu=sub_gu)
-        with open(file=os.path.join(cdna3, f"{kernel_variant}.s"), mode="w+", encoding="utf-8") as asmfile:
+        with open(file=os.path.join(cdna4, f"{kernel_variant}.s"), mode="w+", encoding="utf-8") as asmfile:
             add_license(asmfile)
             fmoe_variant(func_name=aiter_cxx_abi_func_name(kernel_variant), sub_gu=sub_gu).serialize(output=asmfile)
             print(f"Generated {os.path.abspath(asmfile.name)}")

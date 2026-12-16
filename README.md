@@ -331,7 +331,7 @@ namespace generated {
 }
 ```
 
-See [samples/cdna3/fmoe_block_scale_func.py](samples/cdna3/fmoe_block_scale_func.py) for use of `@kernel` and [samples/cdna3/fmoe_block_scale.py](samples/cdna3/fmoe_block_scale.py) for use of KernelFile as a whole-file-kernel.
+See [samples/cdna4/fmoe/fmoe_block_scale_func.py](samples/cdna4/fmoe/fmoe_block_scale_func.py) for use of `@kernel` and [samples/cdna4/fmoe/fmoe_block_scale.py](samples/cdna4/fmoe/fmoe_block_scale.py) for use of KernelFile as a whole-file-kernel.
 
 ## Launch kernel:
 ```py
@@ -384,13 +384,13 @@ module.write_code_object("vector_add_cpp_mubuf.co")
 ```
 
 ### Check FMoE sample for use of KernelFile API:
-[samples/cdna3/fmoe_block_scale_func.py](samples/cdna3/fmoe_block_scale_func.py)
+[samples/cdna4/fmoe/fmoe_block_scale_func.py](samples/cdna4/fmoe/fmoe_block_scale_func.py)
 
 Passing arguments to the kernel assembler function and using them to generate kernel variants:
 ```py
 from superasm.gen.cdna3_isa import *
 from superasm.std.cdna3.lib import StdLib
-from samples.cdna3.fmoe_block_scale_func import CNT_WV, RoundTo, Activation
+from samples.cdna4.fmoe.fmoe_block_scale_func import CNT_WV, RoundTo, Activation
 
 @kernel(
         workgroup_size=CNT_WV*64,
@@ -413,9 +413,9 @@ Generating and dumping multiple kernel variants:
 ```py
 import os
 
-from samples.cdna3.fmoe_block_scale_func import fmoe_variant, fmoe_entrypoint, aiter_cxx_abi_func_name
+from samples.cdna4.fmoe.fmoe_block_scale_func import fmoe_variant, fmoe_entrypoint, aiter_cxx_abi_func_name
 
-fmoe_dir: str = os.path.join("samples", "gen_asm", "cdna3") # output folder
+fmoe_dir: str = os.path.join("samples", "gen_asm", "cdna4") # output folder
 
 for sub_gu in [128, 192, 320]:
     kernel_variant: str = fmoe_entrypoint(sub_gu=sub_gu)
@@ -475,9 +475,13 @@ root
   |->tests (pytest tests)
   |->samples
       |->cdna3
-      |   |-> fmoe_block_scale.py, read_lds.py, vector_add_*.py samples
+      |   |-> read_lds.py, vector_add_*.py samples
+      |   |-> mha (aiter PR 3757 gfx942 FP8 MHA, reverse engineered)
       |->cdna4
       |   |-> resource_tracking.py, f8f6f4_format.py
+      |   |-> fmoe (fmoe_block_scale.py, launch_fmoe*.py, the aiter gfx950 64x256 fmoe generator)
+      |   |-> fmha_hd256 (aiter gfx950 FP8 hd256 attention, reverse engineered)
+      |->common (lifter and helpers to reverse engineer aiter code objects)
       |->launch.py
 ```
 
